@@ -1,9 +1,10 @@
-import type { Event } from "@prisma/client";
+import { Prisma, type Event } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { isUniqueViolation } from "../../lib/prismaErrors";
 import { ConflictError } from "../../errors/AppError";
-import type { EventInput } from "./events.schema";
+import type { EventInput, SearchFilters } from "./events.schema";
 
+/** Prisma returns money as Decimal; the API exposes it as a plain number. */
 export function toEventDto(event: Event) {
   return { ...event, price: event.price.toNumber() };
 }
@@ -25,5 +26,26 @@ export async function listUpcomingEvents() {
     where: { dateTime: { gt: new Date() } },
     orderBy: { dateTime: "asc" },
   });
+  return events.map(toEventDto);
+}
+
+/** Search is limited to upcoming events, since past events can't be booked. */
+export async function searchEvents(filters: SearchFilters) {
+  const { name, venue, category, from, to, minPrice, maxPrice } = filters;
+
+  const where: Prisma.EventWhereInput = {
+    AND: [
+      { dateTime: { gt: new Date() } },
+      name ? { name: { contains: name, mode: "insensitive" } } : {},
+      venue ? { venue: { contains: venue, mode: "insensitive" } } : {},
+      category ? { category } : {},
+      from ? { dateTime: { gte: from } } : {},
+      to ? { dateTime: { lte: to } } : {},
+      minPrice !== undefined ? { price: { gte: minPrice } } : {},
+      maxPrice !== undefined ? { price: { lte: maxPrice } } : {},
+    ],
+  };
+
+  const events = await prisma.event.findMany({ where, orderBy: { dateTime: "asc" } });
   return events.map(toEventDto);
 }

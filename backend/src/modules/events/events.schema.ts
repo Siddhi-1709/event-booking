@@ -11,4 +11,16 @@ export const eventSchema = z.object({
   seatsAvailable: z.number().int("Seats must be a whole number").nonnegative(),
 });
 
+export const searchSchema = z.object({
+  name: z.string().trim().optional(),
+  venue: z.string().trim().optional(),
+  category: z.enum(Category).optional(),
+  from: z.coerce.date().optional(),
+  to: z.coerce.date().optional(),
+  minPrice: z.coerce.number().nonnegative().optional(),
+  maxPrice: z.coerce.number().nonnegative().optional(),
+});
+
+export type SearchFilters = z.infer<typeof searchSchema>;
+
 export type EventInput = z.infer<typeof eventSchema>;
