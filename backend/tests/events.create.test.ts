@@ -46,4 +46,34 @@ describe("POST /api/events", () => {
     expect(res.status).toBe(403);
     expect(await prisma.event.count()).toBe(0);
   });
+    it("rejects a duplicate event code with 409", async () => {
+    const auth = { Authorization: `Bearer ${adminToken}` };
+    await request(app).post("/api/events").set(auth).send(eventPayload());
+
+    const res = await request(app)
+      .post("/api/events")
+      .set(auth)
+      .send(eventPayload({ name: "Another Event" }));
+
+    expect(res.status).toBe(409);
+    expect(res.body.error).toMatch(/ROCK-001/);
+    expect(await prisma.event.count()).toBe(1);
+  });
+
+  it.each([
+    ["a negative price", { price: -10 }],
+    ["negative seats", { seatsAvailable: -1 }],
+    ["fractional seats", { seatsAvailable: 2.5 }],
+    ["an unknown category", { category: "PICNIC" }],
+    ["an invalid date", { dateTime: "not-a-date" }],
+    ["a missing name", { name: "" }],
+  ])("rejects %s with 400", async (_label, overrides) => {
+    const res = await request(app)
+      .post("/api/events")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send(eventPayload(overrides));
+
+    expect(res.status).toBe(400);
+    expect(await prisma.event.count()).toBe(0);
+  });
 });
