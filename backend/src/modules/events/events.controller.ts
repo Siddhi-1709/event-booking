@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import {
+  addSeats,
   createEvent,
   deleteEvent,
   listUpcomingEvents,
@@ -33,4 +34,9 @@ export async function update(req: Request<{ id: string }>, res: Response) {
 export async function remove(req: Request<{ id: string }>, res: Response) {
   await deleteEvent(req.params.id);
   res.status(204).send();
+}
+
+export async function increaseSeats(req: Request<{ id: string }>, res: Response) {
+  const event = await addSeats(req.params.id, req.body.seats);
+  res.json({ event });
 }

@@ -70,3 +70,16 @@ export async function searchEvents(filters: SearchFilters) {
   const events = await prisma.event.findMany({ where, orderBy: { dateTime: "asc" } });
   return events.map(toEventDto);
 }
+
+export async function addSeats(id: string, seats: number) {
+  try {
+    const event = await prisma.event.update({
+      where: { id },
+      data: { seatsAvailable: { increment: seats } },
+    });
+    return toEventDto(event);
+  } catch (err) {
+    if (isNotFound(err)) throw new NotFoundError("Event not found");
+    throw err;
+  }
+}

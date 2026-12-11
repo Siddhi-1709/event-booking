@@ -24,3 +24,10 @@ export const searchSchema = z.object({
 export type SearchFilters = z.infer<typeof searchSchema>;
 
 export type EventInput = z.infer<typeof eventSchema>;
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number("Seats must be a number")
+    .int("Seats must be a whole number")
+    .min(1, "Add at least 1 seat"),
+});
