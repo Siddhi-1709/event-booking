@@ -2,8 +2,9 @@ import bcrypt from "bcryptjs";
 import type { User } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { Prisma } from "@prisma/client";
-import { ConflictError } from "../../errors/AppError";
+import { ConflictError, UnauthorizedError } from "../../errors/AppError";
 import { signToken } from "../../lib/jwt";
+
 
 const SALT_ROUNDS = 10;
 
@@ -42,8 +43,16 @@ export interface LoginInput {
 
 export async function loginUser(input: LoginInput) {
   const user = await prisma.user.findUnique({ where: { email: input.email } });
+  const passwordMatches = user ? await bcrypt.compare(input.password, user.password) : false;
+
+  if (!user || !passwordMatches) {
+    // Same message for both cases so attackers can't discover which emails exist
+    throw new UnauthorizedError("Invalid email or password");
+  }
+
   return {
-    token: signToken({ sub: user!.id, role: user!.role }),
-    user: toPublicUser(user!),
+    token: signToken({ sub: user.id, role: user.role }),
+    user: toPublicUser(user),
   };
+
 }
