@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import type { User } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
-import { Prisma } from "@prisma/client";
+import { isUniqueViolation } from "../../lib/prismaErrors";
 import { ConflictError, UnauthorizedError } from "../../errors/AppError";
 import { signToken } from "../../lib/jwt";
 
@@ -29,7 +29,7 @@ export async function registerUser(input: RegisterInput): Promise<PublicUser> {
     });
     return toPublicUser(user);
   } catch (err) {
-    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+    if (isUniqueViolation(err)) {
       throw new ConflictError("Email is already registered");
     }
     throw err;
