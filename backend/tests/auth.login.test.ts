@@ -25,4 +25,14 @@ describe("POST /api/auth/login", () => {
     expect(payload.sub).toBe(res.body.user.id);
     expect(payload.role).toBe("USER");
   });
+    it.each([
+    ["a wrong password", { ...credentials, password: "wrong-password" }],
+    ["an unknown email", { email: "nobody@test.com", password: "secret123" }],
+  ])("rejects %s with 401 and a generic message", async (_label, body) => {
+    const res = await request(app).post("/api/auth/login").send(body);
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe("Invalid email or password");
+    expect(res.body.token).toBeUndefined();
+  });
 });
