@@ -1,3 +1,6 @@
+import { prisma } from "../../src/lib/prisma";
+
+
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function eventPayload(overrides: Record<string, unknown> = {}) {
@@ -13,7 +16,6 @@ export function eventPayload(overrides: Record<string, unknown> = {}) {
   };
 }
 
-import { prisma } from "../../src/lib/prisma";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
