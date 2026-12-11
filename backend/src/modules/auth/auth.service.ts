@@ -3,6 +3,7 @@ import type { User } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
 import { Prisma } from "@prisma/client";
 import { ConflictError } from "../../errors/AppError";
+import { signToken } from "../../lib/jwt";
 
 const SALT_ROUNDS = 10;
 
@@ -32,4 +33,17 @@ export async function registerUser(input: RegisterInput): Promise<PublicUser> {
     }
     throw err;
   }
+}
+
+export interface LoginInput {
+  email: string;
+  password: string;
+}
+
+export async function loginUser(input: LoginInput) {
+  const user = await prisma.user.findUnique({ where: { email: input.email } });
+  return {
+    token: signToken({ sub: user!.id, role: user!.role }),
+    user: toPublicUser(user!),
+  };
 }
