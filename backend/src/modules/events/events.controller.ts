@@ -1,5 +1,11 @@
 import type { Request, Response } from "express";
-import { createEvent, listUpcomingEvents, searchEvents } from "./events.service";
+import {
+  createEvent,
+  deleteEvent,
+  listUpcomingEvents,
+  searchEvents,
+  updateEvent,
+} from "./events.service";
 import { parseOrThrow } from "../../middleware/validate";
 import { searchSchema } from "./events.schema";
 
@@ -17,4 +23,14 @@ export async function search(req: Request, res: Response) {
   const filters = parseOrThrow(searchSchema, req.query);
   const events = await searchEvents(filters);
   res.json({ events });
+}
+
+export async function update(req: Request<{ id: string }>, res: Response) {
+  const event = await updateEvent(req.params.id, req.body);
+  res.json({ event });
+}
+
+export async function remove(req: Request<{ id: string }>, res: Response) {
+  await deleteEvent(req.params.id);
+  res.status(204).send();
 }
