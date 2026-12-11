@@ -1,6 +1,8 @@
 import bcrypt from "bcryptjs";
 import type { User } from "@prisma/client";
 import { prisma } from "../../lib/prisma";
+import { Prisma } from "@prisma/client";
+import { ConflictError } from "../../errors/AppError";
 
 const SALT_ROUNDS = 10;
 
@@ -19,8 +21,15 @@ export function toPublicUser({ password: _password, ...user }: User): PublicUser
 
 export async function registerUser(input: RegisterInput): Promise<PublicUser> {
   const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
-  const user = await prisma.user.create({
-    data: { name: input.name, email: input.email, password: passwordHash },
-  });
-  return toPublicUser(user);
+  try {
+    const user = await prisma.user.create({
+      data: { name: input.name, email: input.email, password: passwordHash },
+    });
+    return toPublicUser(user);
+  } catch (err) {
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+      throw new ConflictError("Email is already registered");
+    }
+    throw err;
+  }
 }
