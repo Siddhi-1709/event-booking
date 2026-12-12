@@ -7,7 +7,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 export default function Layout() {
-  const { user, logout } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -23,9 +23,17 @@ export default function Layout() {
             🎟️ EventBooking
           </Link>
           <div className="flex items-center gap-1">
-                        <NavLink to="/bookings" className={linkClass}>
+            <NavLink to="/" end className={linkClass}>
+              Events
+            </NavLink>
+            <NavLink to="/bookings" className={linkClass}>
               My bookings
             </NavLink>
+            {isAdmin && (
+              <NavLink to="/admin" className={linkClass}>
+                Admin
+              </NavLink>
+            )}
           </div>
           <div className="flex items-center gap-3 text-sm">
             <span className="text-slate-400">{user?.name}</span>
