@@ -8,9 +8,17 @@ import { errorHandler } from "./middleware/errorHandler";
 
 export const app = express();
 
+// In production CORS_ORIGIN lists the allowed frontend URLs (comma-separated).
+// When it is unset (local development), any origin is allowed.
+const allowedOrigins = process.env.CORS_ORIGIN?.split(",").map((origin) => origin.trim());
+
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: allowedOrigins ?? true }));
 app.use(express.json());
+
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
 
 app.use("/api/auth", authRouter);
 app.use("/api/events", eventsRouter);
