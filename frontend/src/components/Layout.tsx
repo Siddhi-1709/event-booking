@@ -23,8 +23,8 @@ export default function Layout() {
             🎟️ EventBooking
           </Link>
           <div className="flex items-center gap-1">
-            <NavLink to="/" end className={linkClass}>
-              Events
+                        <NavLink to="/bookings" className={linkClass}>
+              My bookings
             </NavLink>
           </div>
           <div className="flex items-center gap-3 text-sm">
