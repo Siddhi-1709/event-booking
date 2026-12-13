@@ -1,0 +1,44 @@
+﻿
+> frontend@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/SHIV/Documents/event-booking/frontend[39m
+
+ [32m✓[39m src/components/BookingCard.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 393[2mms[22m[39m
+ [32m✓[39m src/pages/MyBookingsPage.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1324[2mms[22m[39m
+   [32m✓[39m MyBookingsPage [2m(4)[22m
+     [33m[2m✓[22m[39m asks for confirmation, cancels, and shows the booking as cancelled[33m 726[2mms[22m[39m
+ [32m✓[39m src/pages/RegisterPage.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 1862[2mms[22m[39m
+   [32m✓[39m RegisterPage [2m(1)[22m
+     [33m[2m✓[22m[39m shows the server's error when the email is already registered[33m 1857[2mms[22m[39m
+ [32m✓[39m src/pages/LoginPage.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 2191[2mms[22m[39m
+   [32m✓[39m LoginPage [2m(2)[22m
+     [33m[2m✓[22m[39m submits the entered credentials and stores the session[33m 1455[2mms[22m[39m
+     [33m[2m✓[22m[39m shows the server's error message when login fails[33m 730[2mms[22m[39m
+ [32m✓[39m src/pages/HomePage.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 2353[2mms[22m[39m
+   [32m✓[39m HomePage [2m(6)[22m
+     [33m[2m✓[22m[39m lists upcoming events from the API[33m 307[2mms[22m[39m
+     [33m[2m✓[22m[39m searches with the filters the user entered[33m 1229[2mms[22m[39m
+     [33m[2m✓[22m[39m books the chosen number of tickets and confirms it[33m 395[2mms[22m[39m
+ [32m✓[39m src/components/EventFormDialog.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 2962[2mms[22m[39m
+   [32m✓[39m EventFormDialog [2m(3)[22m
+     [33m[2m✓[22m[39m submits the entered values as an event[33m 2155[2mms[22m[39m
+     [33m[2m✓[22m[39m shows the server's message when saving fails[33m 773[2mms[22m[39m
+ [32m✓[39m src/pages/AdminPage.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 2967[2mms[22m[39m
+   [32m✓[39m AdminPage [2m(5)[22m
+     [33m[2m✓[22m[39m lists events with management actions[33m 545[2mms[22m[39m
+     [33m[2m✓[22m[39m creates a new event[33m 1718[2mms[22m[39m
+     [33m[2m✓[22m[39m edits an existing event[33m 386[2mms[22m[39m
+ [32m✓[39m src/components/EventCard.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 297[2mms[22m[39m
+ [32m✓[39m src/auth/ProtectedRoute.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 102[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m33 passed[39m[22m[90m (33)[39m
+[2m   Start at [22m 13:55:09
+[2m   Duration [22m 13.21s[2m (environment 52%, tests 21%, setup 15%, import 10%, transform 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 9 times[39m[2m · 36.17s total, 52% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
